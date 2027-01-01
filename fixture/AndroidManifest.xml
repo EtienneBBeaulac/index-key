@@ -1,0 +1,12 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.etiennebbeaulac.indexkey.fixture" android:versionCode="1" android:versionName="1">
+    <uses-sdk android:minSdkVersion="34" android:targetSdkVersion="36"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE"/>
+    <application android:label="Index Key Lab" android:allowBackup="false">
+        <service android:name="io.github.etiennebbeaulac.indexkey.Reader" android:exported="true">
+            <intent-filter><action android:name="android.media.browse.MediaBrowserService"/></intent-filter>
+        </service>
+        <activity android:name="io.github.etiennebbeaulac.indexkey.Lab" android:exported="true" android:permission="android.permission.DUMP" android:launchMode="singleTask"/>
+    </application>
+</manifest>
