@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   android:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -22,7 +22,10 @@ jobs:
           bash test.sh
           python3 tests/setup-test.py
       - name: Install Android SDK packages
-        run: sdkmanager 'platforms;android-36.1' 'build-tools;36.1.0'
+        run: |
+          if [[ ! -f "$ANDROID_HOME/platforms/android-36.1/android.jar" || ! -x "$ANDROID_HOME/build-tools/36.1.0/d8" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-36.1' 'build-tools;36.1.0'
+          fi
       - name: Build and verify Android packages
         run: |
           for variant in app fixture labapp verify; do bash build.sh "$variant"; done
