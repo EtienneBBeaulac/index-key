@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.etiennebbeaulac.indexkey.verify" android:versionCode="1" android:versionName="1">
+    <uses-sdk android:minSdkVersion="34" android:targetSdkVersion="36"/>
+    <application android:label="Index Key checks" android:allowBackup="false"/>
+    <instrumentation android:name="io.github.etiennebbeaulac.indexkey.Proof" android:targetPackage="io.github.etiennebbeaulac.indexkey" android:label="Index Key checks"/>
+</manifest>
